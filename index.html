@@ -543,13 +543,13 @@ section[id]{scroll-margin-top:calc(var(--hdh) + 34px + 14px)}
 .vpanel dl{margin:20px 0 0;display:grid;gap:12px;width:100%}
 .vpanel dt{font-size:10.5px;font-weight:900;letter-spacing:.1em;color:var(--yellow)}
 .vpanel dd{margin:2px 0 0;font-size:12.5px;font-weight:600;color:rgba(226,236,252,.88);line-height:1.55}
-form.box{
+.box{
   background:#fff;border:2px solid var(--gold);border-radius:20px;padding:18px;
   box-shadow:0 26px 56px rgba(0,0,0,.5),0 0 30px rgba(255,211,77,.18);
   color:var(--ink);
 }
-form.box h3{margin:0 0 4px;font-size:18px;font-weight:900;letter-spacing:-.05em;color:var(--ink)}
-form.box .hint{margin:0 0 14px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.box h3{margin:0 0 4px;font-size:18px;font-weight:900;letter-spacing:-.05em;color:var(--ink)}
+.box .hint{margin:0 0 14px;font-size:11.5px;font-weight:600;color:var(--muted)}
 .f-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .field{margin-bottom:8px;min-width:0}
 .field label{display:block;margin-bottom:5px;font-size:11px;font-weight:800;color:#22314F}
@@ -568,12 +568,28 @@ form.box .hint{margin:0 0 14px;font-size:11.5px;font-weight:600;color:var(--mute
 .agree b{color:var(--red2)!important;margin-right:4px}
 .agree .detail{display:block;margin-top:4px;font-size:10.5px;color:var(--muted);line-height:1.6}
 .agree .detail a{color:#1D4ED8;text-decoration:underline;text-underline-offset:2px;font-weight:700}
-form.box .btn{width:100%;margin-top:14px;height:54px;font-size:16px}
-form.box .fine{margin:10px 0 0;font-size:10.5px;font-weight:600;color:var(--muted);text-align:center}
+.box .btn{width:100%;margin-top:14px;height:54px;font-size:16px}
+.box .fine{margin:10px 0 0;font-size:10.5px;font-weight:600;color:var(--muted);text-align:center}
 .f-err{margin:4px 0 0;font-size:10.5px;font-weight:700;color:#C1121F;line-height:1.45;letter-spacing:-.01em}
 .f-err:empty{display:none}
 .field input[aria-invalid="true"],.field select[aria-invalid="true"]{border-color:#C1121F;background:#FFF6F8}
 .agree input[aria-invalid="true"]{outline:2px solid #C1121F;outline-offset:1px}
+/* 방문예약 → 네이버폼 CTA */
+.nf-badge{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:5px 12px;border-radius:999px;
+  background:rgba(3,199,90,.1);border:1px solid rgba(3,199,90,.3);font-size:11px;font-weight:900;letter-spacing:-.01em;color:#0B8A43}
+.nf-badge .dot{width:6px;height:6px;border-radius:50%;background:#03C75A;display:inline-block}
+.box .nf-sub{margin:10px 0 0;font-size:11.5px;font-weight:600;line-height:1.7;color:var(--muted)}
+.box .nf-sub b{color:var(--ink);font-weight:900}
+.nf-list{list-style:none;margin:12px 0 0;padding:12px 13px;border-radius:12px;background:#F7FAFF;border:1px solid #DCE7F8;
+  display:flex;flex-direction:column;gap:6px}
+.nf-list li{position:relative;padding-left:14px;font-size:11.4px;font-weight:600;line-height:1.55;color:#22314F;letter-spacing:-.01em}
+.nf-list li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--red2,#C1121F)}
+.nf-list li b{color:var(--ink);font-weight:900}
+.nf-tel{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;margin:10px 0 0;border-radius:12px;
+  border:1.5px solid #C9D7EC;background:#F7FAFF;color:var(--ink);text-decoration:none;
+  font-size:13.5px;font-weight:800;letter-spacing:-.02em}
+.nf-tel b{font-size:15.5px;font-weight:900;color:var(--red2,#C1121F)}
+.box .fine a{color:#1D4ED8;text-decoration:underline;text-underline-offset:2px;font-weight:800}
 
 /* 접수 완료 안내 */
 .done{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
@@ -742,7 +758,7 @@ html.js .rv.in{opacity:1;animation:rvIn .62s cubic-bezier(.2,.8,.2,1) backwards;
   .vpanel h2{font-size:38px}
   .tel-pill{margin:24px 0 6px;padding:14px 26px 15px;gap:12px}
   .tel-pill b{font-size:46px}
-  form.box{padding:28px}
+  .box{padding:28px}
 
   footer{padding:34px 0 40px}
   .dock{display:none}
@@ -1175,72 +1191,24 @@ html.js .rv.in{opacity:1;animation:rvIn .62s cubic-bezier(.2,.8,.2,1) backwards;
         </dl>
       </div>
 
-      <form class="box rv" id="visitForm" novalidate>
+      <div class="box rv" id="visitPanel">
         <h3>방문예약 신청</h3>
-        <p class="hint">성함과 연락처만 남겨주시면 담당자가 확인 후 연락드립니다.</p>
-        <div class="f-row">
-          <div class="field">
-            <label for="nm">성함 <span>*</span></label>
-            <input id="nm" name="name" type="text" placeholder="예) 홍길동" autocomplete="name" maxlength="20" required />
-            <p class="f-err" id="eName" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="hp">연락처 <span>*</span></label>
-            <input id="hp" name="phone" type="tel" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" maxlength="13" required />
-            <p class="f-err" id="ePhone" aria-live="polite"></p>
-          </div>
-        </div>
-        <div class="f-row">
-          <div class="field">
-            <label for="dy">희망 방문일 <span>*</span></label>
-            <input id="dy" name="date" type="date" required />
-            <p class="f-err" id="eDate" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="tm">희망 시간 <span>*</span></label>
-            <select id="tm" name="time" required>
-              <option value="">선택해 주세요</option>
-              <option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option>
-              <option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option>
-              <option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option>
-              <option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option>
-              <option>18:00</option>
-            </select>
-            <p class="f-err" id="eTime" aria-live="polite"></p>
-          </div>
-        </div>
-        <label class="agree" for="ag">
-          <input type="checkbox" id="ag" name="agree" required />
-          <span>
-            <b>[필수]</b> 개인정보 수집·이용에 동의합니다.
-            <span class="detail">수집항목: 성함, 연락처, 희망 방문일·시간 / 이용목적: 분양 상담 및 방문예약 안내 / 보유기간: 상담 종료 후 파기 /
-              <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침 자세히 보기</a></span>
-          </span>
-        </label>
-        <p class="f-err" id="eAgree" aria-live="polite"></p>
-        <p class="f-err" id="eGuard" aria-live="polite" style="margin-top:8px"></p>
-        <button class="btn btn-red btn-shine" type="submit" id="fSubmit">방문예약 신청하기</button>
-        <p class="fine">제출하시면 방문예약이 접수되며, 담당자가 순차적으로 안내드립니다.</p>
-      </form>
+        <p class="hint">네이버폼에서 성함·연락처·방문 희망 시간을 남겨주시면 담당자가 확인 후 연락드립니다.</p>
+        <p class="nf-badge"><span class="dot" aria-hidden="true"></span>네이버폼으로 접수</p>
+        <a class="btn btn-red btn-shine" href="https://naver.me/Gfrely0Z" target="_blank" rel="noopener">방문예약 네이버폼 바로가기</a>
+        <p class="nf-sub">버튼을 누르면 네이버폼이 <b>새 창</b>으로 열립니다.<br>성함·연락처·방문 희망 시간을 적어 제출해 주세요.</p>
+        <ul class="nf-list">
+          <li><b>성함·연락처</b>만 있으면 됩니다</li>
+          <li>접수 후 <b>5분 내</b> 문자로 방문 시간 확정</li>
+          <li>방문 시 예약 문자로 <b>주차등록·사은품</b> 제공</li>
+        </ul>
+        <a class="nf-tel" href="tel:1800-8919">전화로 바로 예약 <b class="num">1800-8919</b></a>
+        <p class="fine">성함·연락처·방문 희망 일시는 방문예약 안내 목적으로만 사용하고 상담 종료 후 파기합니다.
+          <a href="/privacy/" target="_blank" rel="noopener">개인정보처리방침</a></p>
+      </div>
     </div>
   </div>
 </section>
-
-<!-- ============================ 접수 완료 안내 ============================ -->
-<div class="done" id="done" hidden>
-  <div class="bg" data-done-close></div>
-  <div class="card" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
-    <div class="mk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
-    <h3 id="doneTitle">방문예약이 접수되었습니다</h3>
-    <p class="sub" id="doneSub">담당자가 확인 후 순차적으로 연락드립니다.<br>급하신 경우 분양문의 <b>1800-8919</b>로 연락 주세요.</p>
-    <dl id="doneSummary"></dl>
-    <p class="note">견본주택 · 인천광역시 부평구 산곡동 43-2 (10:00 ~ 18:00)</p>
-    <div class="acts">
-      <a class="btn btn-red" href="tel:1800-8919">전화로 상담하기</a>
-      <button class="btn btn-white" type="button" data-done-close>닫기</button>
-    </div>
-  </div>
-</div>
 
 <!-- ============================ 푸터 ============================ -->
 <footer>
@@ -1270,119 +1238,9 @@ html.js .rv.in{opacity:1;animation:rvIn .62s cubic-bezier(.2,.8,.2,1) backwards;
   try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
   /* ------------------------------------------------------------------
-     방문예약 → 구글폼 (기존 sangokxi-hills.github.io 와 동일한 폼·필드)
+     방문예약 → 네이버폼 (https://naver.me/Gfrely0Z)
+     접수는 네이버폼에서 진행하고, 섹션의 CTA 버튼이 새 창으로 엽니다.
   ------------------------------------------------------------------ */
-  var GF = {
-    action: "https://docs.google.com/forms/d/e/1FAIpQLSdqUy4WBMFuWrciAhOCYx-BhXFupqbf_LggzlmqCD-ial2TWQ/formResponse",
-    entry: {
-      name: "entry.1323426107",
-      phone: "entry.1738718895",
-      when: "entry.1263458129",
-      agree: "entry.78958199",
-      /* 구글폼 [선택] 단문항 '유입경로(자동)' — UTM/Referrer로 판별한 값을 함께 기록 */
-      utm: "entry.116777553"
-    }
-  };
-
-  /* ── 유입경로(UTM·Referrer) 자동 판별 ────────────────────────
-     광고 최종 URL의 utm_source를 우선 쓰고, 없으면 document.referrer로
-     채널을 추정해 네이버/구글/인스타그램/당근/QR/언론사/직접(링크) 등으로
-     분류합니다. 결과는 30일간 localStorage에 보관되어 페이지를 옮겨 다녀도
-     같은 값이 구글폼 '유입경로(자동)' 문항으로 전달됩니다.
-     값은 영문·숫자·한글·일부 기호만 남깁니다(주입 방지). */
-  var SRC = (function () {
-    var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "c"];
-    var STORE = "sgxi_src_v1";
-    function clean(v) {
-      return String(v || "").trim().slice(0, 48).replace(/[^0-9A-Za-z\uAC00-\uD7A3._\-]/g, "");
-    }
-    var utm = {};
-    try {
-      var q = new URLSearchParams(location.search);
-      UTM_KEYS.forEach(function (k) {
-        var v = clean(q.get(k));
-        if (v) utm[k] = v;
-      });
-    } catch (e) { utm = {}; }
-
-    var stored = null;
-    try { stored = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e2) { stored = null; }
-    if (stored && (!stored.t || (Date.now() - stored.t) > 30 * 864e5)) stored = null;
-
-    var LABEL = {
-      naver: "네이버", google: "구글", instagram: "인스타그램", ig: "인스타그램",
-      fb: "인스타그램", facebook: "인스타그램", meta: "인스타그램",
-      daangn: "당근", karrot: "당근", kakao: "카카오톡", kakaotalk: "카카오톡",
-      qr: "QR", offline: "QR", youtube: "유튜브", yt: "유튜브",
-      blog: "블로그", press: "언론사", news: "언론사", sms: "문자", mms: "문자"
-    };
-    function fromSource(s) {
-      var k = String(s || "").toLowerCase();
-      return LABEL[k] || clean(s);
-    }
-    function fromRef(r) {
-      if (!r) return "";
-      var h = "";
-      try { h = new URL(r).hostname.replace(/^www\./, ""); } catch (e) { return ""; }
-      if (/(^|\.)naver\.com$|naver\.me$/.test(h)) return h.indexOf("blog.") === 0 ? "네이버블로그" : "네이버";
-      if (/(^|\.)google\./.test(h)) return "구글";
-      if (/(^|\.)instagram\.com$|(^|\.)facebook\.com$|fb\.me$/.test(h)) return "인스타그램";
-      if (/(^|\.)daangn\.com$|karrotmarket\.com$/.test(h)) return "당근";
-      if (/(^|\.)kakao\.com$/.test(h)) return "카카오톡";
-      if (/(^|\.)youtube\.com$|youtu\.be$/.test(h)) return "유튜브";
-      if (/(^|\.)tistory\.com$/.test(h)) return "블로그";
-      if (/(^|\.)daum\.net$|(^|\.)nate\.com$/.test(h)) return "다음";
-      return h.slice(0, 24);
-    }
-
-    var ch = utm.utm_source || utm.c;
-    var label = "", detail = "";
-    if (ch) {
-      label = fromSource(ch);
-      var bits = [];
-      ["utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) { if (utm[k]) bits.push(utm[k]); });
-      detail = bits.join("·");
-    } else if (stored && stored.label) {
-      label = stored.label;
-      detail = stored.detail || "";
-    } else {
-      label = fromRef(document.referrer) || "직접(링크)";
-    }
-    var value = (label + (detail ? "·" + detail : "")).slice(0, 40);
-    try {
-      if (ch || !stored) {
-        localStorage.setItem(STORE, JSON.stringify({ label: label, detail: detail, utm: utm, t: Date.now() }));
-      }
-    } catch (e3) {}
-    return { value: value, label: label, utm: utm };
-  })();
-
-  function formBody(p) {
-    var parts = [];
-    function add(k, v) { parts.push(encodeURIComponent(k) + "=" + encodeURIComponent(v)); }
-    add(GF.entry.name, p.name);
-    add(GF.entry.phone, p.phone);
-    add(GF.entry.when + "_year", p.year);
-    add(GF.entry.when + "_month", p.month);
-    add(GF.entry.when + "_day", p.day);
-    add(GF.entry.when + "_hour", p.hour);
-    add(GF.entry.when + "_minute", p.minute);
-    add(GF.entry.agree, "동의합니다");
-    if (GF.entry.utm && SRC.value) add(GF.entry.utm, SRC.value);
-    add("fvv", "1");
-    add("pageHistory", "0");
-    return parts.join("&");
-  }
-
-  function sendReservation(p) {
-    if (typeof fetch !== "function") return Promise.reject(new Error("fetch unsupported"));
-    return fetch(GF.action, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-      body: formBody(p)
-    });
-  }
 
   /* ------------------------------------------------------------------
      모션 : 진행 게이지 · 헤더 상태 · 스크롤 등장 · 숫자 카운트업
@@ -1460,166 +1318,6 @@ html.js .rv.in{opacity:1;animation:rvIn .62s cubic-bezier(.2,.8,.2,1) backwards;
     });
   });
 
-  /* ------------------------------------------------------------------
-     방문예약 폼
-  ------------------------------------------------------------------ */
-  var f = document.getElementById('visitForm');
-  var nm = document.getElementById('nm'), hp = document.getElementById('hp'),
-      dy = document.getElementById('dy'), tm = document.getElementById('tm'),
-      ag = document.getElementById('ag'), submitBtn = document.getElementById('fSubmit'),
-      done = document.getElementById('done'), doneTitle = document.getElementById('doneTitle'),
-      doneSub = document.getElementById('doneSub'), doneSummary = document.getElementById('doneSummary');
-  var sending = false, lastFocus = null;
-
-  function pad(n) { return (n < 10 ? '0' : '') + n; }
-  (function () {
-    var now = new Date();
-    dy.min = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
-  })();
-
-  function setErr(input, errEl, msg) {
-    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    if (errEl) errEl.textContent = msg || '';
-    return !msg;
-  }
-  var eName = document.getElementById('eName'), ePhone = document.getElementById('ePhone'),
-      eDate = document.getElementById('eDate'), eTime = document.getElementById('eTime'),
-      eAgree = document.getElementById('eAgree'), eGuard = document.getElementById('eGuard');
-
-  var validators = {
-    name: function () {
-      var v = nm.value.trim();
-      if (!v) return setErr(nm, eName, '성함을 입력해 주세요.');
-      if (v.length < 2) return setErr(nm, eName, '성함을 2자 이상 입력해 주세요.');
-      return setErr(nm, eName, '');
-    },
-    phone: function () {
-      var v = hp.value.trim();
-      if (!v) return setErr(hp, ePhone, '연락처를 입력해 주세요.');
-      if (!/^0\d{1,2}-\d{3,4}-\d{4}$/.test(v)) return setErr(hp, ePhone, '연락처 형식을 확인해 주세요. (예: 010-1234-5678)');
-      return setErr(hp, ePhone, '');
-    },
-    date: function () {
-      if (!dy.value) return setErr(dy, eDate, '희망 방문일을 선택해 주세요.');
-      if (dy.min && dy.value < dy.min) return setErr(dy, eDate, '오늘 이후 날짜를 선택해 주세요.');
-      return setErr(dy, eDate, '');
-    },
-    time: function () {
-      if (!tm.value) return setErr(tm, eTime, '희망 시간을 선택해 주세요.');
-      return setErr(tm, eTime, '');
-    },
-    agree: function () {
-      if (!ag.checked) {
-        ag.setAttribute('aria-invalid', 'true');
-        eAgree.textContent = '개인정보 수집·이용에 동의해 주세요.';
-        return false;
-      }
-      ag.setAttribute('aria-invalid', 'false');
-      eAgree.textContent = '';
-      return true;
-    }
-  };
-
-  /* 연락처 자동 하이픈 */
-  hp.addEventListener('input', function () {
-    var d = hp.value.replace(/\D/g, '').slice(0, 11);
-    var out = d;
-    if (d.length > 7) out = d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4);
-    else if (d.length > 3) out = d.slice(0, 3) + '-' + d.slice(3);
-    hp.value = out;
-  });
-
-  [[nm, 'name'], [hp, 'phone'], [dy, 'date']].forEach(function (p) {
-    p[0].addEventListener('blur', validators[p[1]]);
-  });
-  tm.addEventListener('change', validators.time);
-  ag.addEventListener('change', validators.agree);
-
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
-
-  function openDone() {
-    if (!done) return;
-    lastFocus = document.activeElement;
-    done.hidden = false;
-    done.classList.add('open');
-    document.body.classList.add('locked');
-    var btn = done.querySelector('[data-done-close]');
-    if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
-  }
-  function closeDone() {
-    if (!done) return;
-    done.classList.remove('open');
-    document.body.classList.remove('locked');
-    window.setTimeout(function () { done.hidden = true; }, 200);
-    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
-  }
-  if (done) {
-    [].forEach.call(done.querySelectorAll('[data-done-close]'), function (el) {
-      el.addEventListener('click', closeDone);
-    });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && done.classList.contains('open')) closeDone();
-    });
-  }
-
-  f.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var ok = true;
-    ['name', 'phone', 'date', 'time', 'agree'].forEach(function (k) { if (!validators[k]()) ok = false; });
-    if (!ok) {
-      var bad = f.querySelector('[aria-invalid="true"]') || eAgree;
-      if (bad) { bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (bad.focus) bad.focus({ preventScroll: true }); }
-      return;
-    }
-    if (sending) return;
-
-    /* 같은 기기 중복 제출·폼 도배 차단 (실제 고객은 10분 뒤 다시 접수 가능) */
-    var g = (window.SGXIGuard && SGXIGuard.gate) ? SGXIGuard.gate(hp.value) : { ok: true };
-    if (!g.ok) {
-      eGuard.textContent = g.msg || '';
-      eGuard.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    eGuard.textContent = '';
-
-    var dp = dy.value.split('-'), tp = tm.value.split(':');
-    var payload = {
-      name: nm.value.trim(),
-      phone: hp.value,
-      year: Number(dp[0]), month: Number(dp[1]), day: Number(dp[2]),
-      hour: Number(tp[0] || 0), minute: Number(tp[1] || 0)
-    };
-
-    doneSummary.innerHTML = [
-      ['성함', payload.name],
-      ['연락처', payload.phone],
-      ['방문 희망', dp[0] + '년 ' + Number(dp[1]) + '월 ' + Number(dp[2]) + '일 ' + tm.value]
-    ].map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('');
-
-    sending = true;
-    submitBtn.disabled = true;
-    submitBtn.textContent = '접수 중…';
-
-    sendReservation(payload).then(function () {
-      if (window.SGXIGuard && SGXIGuard.lead) SGXIGuard.lead(payload.phone);
-      doneTitle.textContent = '방문예약이 접수되었습니다';
-      doneSub.innerHTML = '담당자가 확인 후 순차적으로 연락드립니다.<br>급하신 경우 분양문의 <b>1800-8919</b>로 연락 주세요.';
-      f.reset();
-    }, function () {
-      doneTitle.textContent = '접수하지 못했습니다';
-      doneSub.innerHTML = '네트워크 상태를 확인하신 뒤 다시 한 번 신청해 주시거나,<br>분양문의 <b>1800-8919</b>로 연락 주세요.';
-    }).then(function () {
-      sending = false;
-      submitBtn.disabled = false;
-      submitBtn.textContent = '방문예약 신청하기';
-      openDone();
-    });
-  });
-
   /* 방문예약 바로가기 (헤더·히어로·상단 띠·하단 바) */
   [].forEach.call(document.querySelectorAll('a[href="#visit"]'), function (a) {
     a.addEventListener('click', function (ev) {
@@ -1627,7 +1325,10 @@ html.js .rv.in{opacity:1;animation:rvIn .62s cubic-bezier(.2,.8,.2,1) backwards;
       if (!target) return;
       ev.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.setTimeout(function () { try { nm.focus({ preventScroll: true }); } catch (e) {} }, 650);
+      window.setTimeout(function () {
+        var cta = document.querySelector('#visit .box .btn');
+        if (cta) { try { cta.focus({ preventScroll: true }); } catch (e) {} }
+      }, 650);
     });
   });
 
