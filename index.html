@@ -483,10 +483,16 @@ body.locked{overflow:hidden}
 .dock svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
 
 /* ---------------- 등장 모션 ---------------- */
-html.js .rv{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
-html.js .rv.in{opacity:1;transform:none}
+/* 안전 원칙: .rv 는 CSS에서 절대 투명하게 숨기지 않는다.
+   페이지 스크립트가 늦게 오거나 실패해도 본문 섹션이 그대로 보이도록,
+   화면 밖 항목에만 JS가 .rv--wait 를 붙여 잠시 감췄다가 스크롤에 맞춰 보여 준다.
+   JS가 아예 실행되지 않으면 .rv--wait 가 붙지 않으므로 처음부터 100% 보인다. */
+.rv{opacity:1;transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.rv--wait{opacity:0;transform:translateY(20px)}
 @media (prefers-reduced-motion: reduce){
-  html.js .rv{opacity:1;transform:none;transition:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .rv--wait{opacity:1;transform:none;transition:none}
   .hero-img,.scrollbadge svg,.band .mq .track{animation:none}
   html{scroll-behavior:auto}
 }
@@ -1521,15 +1527,34 @@ html.js .rv.in{opacity:1;transform:none}
 
   /* 스크롤 등장 */
   var rvs = [].slice.call(document.querySelectorAll('.rv'));
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var rio = new IntersectionObserver(function (es) {
-      es.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add('in'); rio.unobserve(en.target); }
-      });
-    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
-    rvs.forEach(function (el) { rio.observe(el); });
-  } else {
-    rvs.forEach(function (el) { el.classList.add('in'); });
+  /* 안전 원칙: 본문을 숨기는 일은 이 스크립트가 살아 있을 때만 일어난다.
+     CSS에는 .rv 를 숨기는 규칙이 없으므로 이 스크립트가 늦게/아예 실행되지 않아도
+     모든 섹션이 처음부터 그대로 보인다. 여기서는 화면 아래(아직 안 보이는) 항목에만
+     .rv--wait 를 붙여 스크롤 시 부드럽게 나타나게 하고, 4초 뒤에는 무조건 전부 표시한다. */
+  var wait = [];
+  if (rvs.length) {
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      var vh = window.innerHeight || document.documentElement.clientHeight || 700;
+      /* 화면에 1px도 걸치지 않은 항목만 감춘다(스크롤 중 로드돼도 깜박임 없게) */
+      wait = rvs.filter(function (el) { return el.getBoundingClientRect().top >= vh; });
+      wait.forEach(function (el) { el.classList.add('rv--wait'); });
+      var rio = new IntersectionObserver(function (es) {
+        es.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.remove('rv--wait');
+            en.target.classList.add('in');
+            rio.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+      wait.forEach(function (el) { rio.observe(el); });
+      /* 이중 안전장치: 관찰이 어떤 이유로든 동작하지 않아도 본문이 숨은 채 남지 않게 */
+      setTimeout(function () {
+        wait.forEach(function (el) { el.classList.remove('rv--wait'); el.classList.add('in'); });
+      }, 4000);
+    } else {
+      rvs.forEach(function (el) { el.classList.add('in'); });
+    }
   }
 
   /* 숫자 카운트업 */
