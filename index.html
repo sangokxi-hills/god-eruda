@@ -585,251 +585,12 @@ body.locked{overflow:hidden}
   .done .card{padding:32px 22px 24px}
 }
 
-/* =========================================================
-   진입 팝업 — k2l 스타일 (좌우 넘김 · 팝업닫기 · 전화연결)
-   ========================================================= */
-.pop{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:14px}
-.pop.open{display:flex}
-.pop-bg{position:absolute;inset:0;background:rgba(7,13,19,.66);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-.pop-card{position:relative;width:min(398px,calc(100vw - 28px));max-height:calc(100svh - 28px);display:flex;flex-direction:column;
-  background:var(--ivory);border:1px solid rgba(176,141,87,.62);border-radius:10px;overflow:hidden;
-  box-shadow:0 34px 90px rgba(0,0,0,.52);animation:popIn .42s var(--ease) both}
-@keyframes popIn{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:none}}
-.pop-slides{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.pop-slide{display:none;min-height:0}
-.pop-slide.on{display:flex;flex-direction:column;animation:slideIn .34s var(--ease) both}
-@keyframes slideIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
-.pop-slide.rev{animation-name:slideInR}
-@keyframes slideInR{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
-
-/* ---- 슬라이드 1 : 혜택 배너 ---- */
-.pp{flex:1 1 auto;display:flex;flex-direction:column;position:relative;padding:20px 18px 0;
-  background:radial-gradient(130% 78% at 50% -12%,#fff 0%,#FCFAF6 44%,var(--ivory2) 100%)}
-.pp>*{position:relative}
-.pp-top{display:flex;align-items:center;gap:12px}
-.pp-rosette{flex:0 0 auto;width:62px;height:76px;filter:drop-shadow(0 4px 10px rgba(94,31,36,.28))}
-.pp-ttl{flex:1 1 auto;min-width:0}
-.pp-ttl .t1{display:block;font-size:12px;font-weight:700;letter-spacing:.3em;color:#8C7245}
-.pp-ttl .t2{display:block;margin-top:3px;font-size:18.5px;line-height:1.28;font-weight:700;color:var(--navy);letter-spacing:-.035em}
-.pp-rule{height:1px;margin:13px 0 11px;background:linear-gradient(90deg,rgba(176,141,87,0),rgba(176,141,87,.75),rgba(176,141,87,0))}
-.pp-sub{display:flex;align-items:center;justify-content:center;gap:9px;margin:0;font-size:13px;font-weight:600;color:#40505C;letter-spacing:-.02em;white-space:nowrap}
-.pp-sub::before,.pp-sub::after{content:"";height:1px;width:26px;flex:0 0 auto}
-.pp-sub::before{background:linear-gradient(90deg,rgba(176,141,87,0),rgba(176,141,87,.85))}
-.pp-sub::after{background:linear-gradient(90deg,rgba(176,141,87,.85),rgba(176,141,87,0))}
-.pp-big{position:relative;margin:13px 0 15px;text-align:center;font-size:clamp(25px,7.3vw,30px);font-weight:800;letter-spacing:-.05em;line-height:1.14}
-.pp-big b{background:linear-gradient(180deg,#B08D57 0%,#9A7639 52%,#7E5D2B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pp-big span{background:linear-gradient(180deg,#1B3E5A,#0C1F30);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pp-big::after{content:"";display:block;width:112px;height:3px;margin:7px auto 0;border-radius:99px;
-  background:linear-gradient(90deg,rgba(176,141,87,0),var(--gold),rgba(176,141,87,0))}
-.pp-cards{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:0}
-.pp-meta{display:flex;align-items:center;justify-content:center;gap:8px;margin:13px 0 0;font-size:10.5px;
-  font-weight:500;color:#7C8791;letter-spacing:-.03em;white-space:nowrap}
-.pp-meta i{width:2px;height:2px;border-radius:50%;background:#C6B394;flex:0 0 auto}
-.pp-card{display:flex;align-items:center;gap:8px;padding:9px 8px;border-radius:5px;background:rgba(255,255,255,.94);
-  border:1px solid rgba(176,141,87,.42);box-shadow:0 3px 12px rgba(18,45,67,.055)}
-.pp-card svg{flex:0 0 auto;width:21px;height:21px;stroke:var(--gold);fill:none;stroke-width:1.55}
-.pp-card .l{font-size:11.5px;line-height:1.32;color:#4C5A64;letter-spacing:-.035em;font-weight:500}
-.pp-card .l b{display:block;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:-.03em}
-
-/* ---- 슬라이드 2 : 방문예약 안내 ---- */
-.pp2{flex:1 1 auto;display:flex;flex-direction:column;position:relative;padding:24px 18px 0;overflow:hidden;
-  background:linear-gradient(165deg,#1A3D57 0%,#122D43 46%,#0B1B29 100%);color:#fff}
-  .pp2::before{content:"";position:absolute;inset:0;background:url(assets/img/aerial-day.webp) center/cover no-repeat;
-  opacity:.085;-webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.2));mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.25))}
-.pp2>*{position:relative}
-.pp2 .k{margin:0;font-size:9.5px;letter-spacing:.36em;color:#C9B08A;font-weight:600}
-.pp2 h3{margin:9px 0 0;font-size:21px;letter-spacing:-.04em;font-weight:700;color:#fff}
-.pp2 .d{margin:9px 0 0;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.74);letter-spacing:-.03em}
-.pp-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:1px;background:rgba(216,196,164,.28);
-  border:1px solid rgba(216,196,164,.22);border-radius:6px;overflow:hidden}
-.pp-list li{display:grid;grid-template-columns:66px 1fr;gap:10px;padding:11px 13px;background:rgba(9,23,36,.74)}
-.pp-list b{font-size:11px;font-weight:600;color:#D8C4A4;letter-spacing:.02em;padding-top:2px}
-.pp-list span{font-size:12.5px;line-height:1.62;color:rgba(255,255,255,.92);letter-spacing:-.03em}
-.pp-note{margin:12px 0 0;font-size:11px;color:rgba(255,255,255,.5);letter-spacing:-.02em;text-align:center}
-
-/* ---- 전화 연결 밴드 ---- */
-.pp-tel{display:block;margin:auto -18px 0;padding:13px 18px 18px;text-decoration:none;position:relative;
-  background:linear-gradient(158deg,#1B3E5A 0%,#122D43 48%,#0A1825 100%);border-top:1px solid rgba(216,196,164,.4)}
-.pp-tel::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(80% 120% at 50% 130%,rgba(216,196,164,.3),rgba(216,196,164,0) 70%)}
-.pp-tel .sm{position:relative;display:block;text-align:center;font-size:11px;color:rgba(241,233,218,.82);letter-spacing:-.01em}
-.pp-tel .no{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px;
-  padding:7px 12px;border:1px solid rgba(216,196,164,.72);border-radius:999px;
-  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.015));
-  box-shadow:inset 0 0 22px rgba(216,196,164,.14),0 4px 16px rgba(0,0,0,.22)}
-.pp-tel .no svg{width:19px;height:19px;stroke:#D8C4A4;fill:none;stroke-width:1.6}
-.pp-tel .no b{font-family:inherit;font-size:27px;line-height:1.18;font-weight:800;letter-spacing:.005em;
-  font-variant-numeric:tabular-nums;color:#F0DCAE;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-
-/* ---- 하단 바 : ‹ | 팝업닫기 × | › ---- */
-.pop-bar{position:relative;display:flex;align-items:stretch;height:45px;background:rgba(26,34,42,.96);color:#fff}
-.pop-dots{position:absolute;left:0;right:0;top:0;height:2px;display:flex;gap:2px}
-.pop-dots i{flex:1;background:rgba(255,255,255,.16)}
-.pop-dots i.on{background:linear-gradient(90deg,var(--gold-lt),var(--gold))}
-.pop-bar button{border:0;background:none;color:#fff;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pop-bar button:focus{outline:none}
-.pop-bar button:focus-visible{outline:1px solid rgba(216,196,164,.85);outline-offset:-4px;border-radius:2px}
-.pop-card:focus{outline:none}
-.pop-bar .nav{flex:0 0 46px;display:grid;place-items:center;transition:background .2s var(--ease)}
-.pop-bar .nav:hover{background:rgba(255,255,255,.08)}
-.pop-bar .nav svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.pop-bar .sep{width:1px;background:rgba(255,255,255,.2);margin:10px 0}
-.pop-bar .cls{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;letter-spacing:-.01em;color:#F2F2F0}
-.pop-bar .cls svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
-.pop-day{display:block;width:100%;height:34px;border:0;border-top:1px solid rgba(18,45,67,.1);background:#F1EDE6;
-  font:inherit;font-size:11.5px;letter-spacing:-.01em;color:#7A838C;cursor:pointer;transition:background .2s var(--ease),color .2s var(--ease)}
-.pop-day:hover{background:#EAE4DA;color:var(--navy)}
-@media (max-width:360px){
-  .pp-ttl .t2{font-size:17px}
-  .pp-card .l{font-size:11px}
-  .pp-tel .no b{font-size:26px}
-  .pp-meta{font-size:9.5px;gap:6px}
-}
-@media (min-width:900px){
-  .pop-card{width:min(452px,calc(100vw - 40px))}
-  .pp{padding:26px 22px 0}
-  .pp-rosette{width:70px;height:86px}
-  .pp-ttl .t1{font-size:13px}
-  .pp-ttl .t2{font-size:21px}
-  .pp-sub{font-size:14.5px}
-  .pp-big{font-size:33px;margin:15px 0 17px}
-  .pp-card{padding:11px 10px}
-  .pp-card .l{font-size:12.5px}
-  .pp-card .l b{font-size:13px}
-  .pp-card svg{width:23px;height:23px}
-  .pp-meta{font-size:11.5px}
-  .pp-tel{margin:auto -22px 0;padding:15px 22px 20px}
-  .pp-tel .sm{font-size:11.5px}
-  .pp-tel .no b{font-size:31px}
-  .pp2{padding:30px 22px 0}
-  .pp2 h3{font-size:24px}
-  .pp2 .d{font-size:13.5px}
-  .pp2 .k{font-size:10px}
-  .pp-list li{padding:13px 15px}
-  .pp-list span{font-size:13px}
-  .pop-bar{height:50px}
-  .pop-day{height:38px;font-size:12px}
-}
-@media (prefers-reduced-motion: reduce){
-  .pop-card,.pop-slide.on{animation:none}
-}
 </style>
+<!-- 진입 팝업 2종 (2026-12-11) -->
+<link rel="stylesheet" href="assets/popup/popup.css?v=20261211">
 </head>
 <body>
 
-<!-- ============================ 진입 팝업 (k2l 스타일) ============================ -->
-<div class="pop" id="pop" aria-hidden="true">
-  <div class="pop-bg" data-pop-close></div>
-
-  <div class="pop-card" role="dialog" aria-modal="true" aria-label="산곡역 자이힐스테이트 하늘채 분양 안내" data-pop-tel tabindex="-1">
-    <div class="pop-slides" id="popSlides">
-
-      <!-- 슬라이드 1 : 혜택 배너 -->
-      <section class="pop-slide on" aria-label="분양 혜택 안내">
-        <div class="pp">
-          <div class="pp-top">
-            <svg class="pp-rosette" viewBox="0 0 100 120" aria-hidden="true">
-              <defs>
-                <linearGradient id="popRb" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stop-color="#92383D" /><stop offset="1" stop-color="#5C1E23" />
-                </linearGradient>
-                <linearGradient id="popRg" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#E9D6B2" /><stop offset=".5" stop-color="#B08D57" /><stop offset="1" stop-color="#E9D6B2" />
-                </linearGradient>
-              </defs>
-              <path d="M28 62 L17 111 L33 103 L41 116 L50 72 Z" fill="url(#popRb)" stroke="#B08D57" stroke-width="1.2" />
-              <path d="M72 62 L83 111 L67 103 L59 116 L50 72 Z" fill="url(#popRb)" stroke="#B08D57" stroke-width="1.2" />
-              <circle cx="50" cy="43" r="33" fill="url(#popRb)" stroke="url(#popRg)" stroke-width="3" />
-              <circle cx="50" cy="43" r="26.5" fill="none" stroke="#D8C4A4" stroke-opacity=".5" stroke-width=".8" stroke-dasharray="2 3" />
-              <path d="M40 28.4v-3.2l3.4 2.2L50 20.4l6.6 7 3.4-2.2v3.2z" fill="#E9D6B2" />
-              <text x="50" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="#F3E3C4" letter-spacing="0.3">선착순</text>
-              <text x="50" y="58" text-anchor="middle" font-size="12" font-weight="700" fill="#F3E3C4" letter-spacing="0.3">계약중</text>
-            </svg>
-            <div class="pp-ttl">
-              <span class="t1">산곡역</span>
-              <span class="t2">자이힐스테이트&amp;하늘채</span>
-            </div>
-          </div>
-
-          <div class="pp-rule" aria-hidden="true"></div>
-          <p class="pp-sub">서울 19분대 출퇴근 아파트</p>
-          <p class="pp-big"><b>1천만원대</b><span>로 내집마련</span></p>
-
-          <div class="pp-cards">
-            <div class="pp-card">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="7.4" rx="7" ry="3" /><path d="M5 7.4v4.1c0 1.66 3.13 3 7 3s7-1.34 7-3V7.4" /><path d="M5 11.5v4.2c0 1.66 3.13 3 7 3s7-1.34 7-3v-4.2" /></svg>
-              <span class="l">계약금<b>1,000만원(1차)</b></span>
-            </div>
-            <div class="pp-card">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="9.2" width="16.8" height="10.6" rx="1.4" /><path d="M2.9 5.7h18.2v3.5H2.9z" /><path d="M12 5.7v14.1" /><path d="M12 5.7C10.7 3.2 8.5 2.6 7.2 3.6 6 4.6 7 5.7 8.6 5.7H12z" /><path d="M12 5.7c1.3-2.5 3.5-3.1 4.8-2.1 1.2 1 .2 2.1-1.4 2.1H12z" /></svg>
-              <span class="l">약 1,200만원 상당<b>무상옵션 제공</b></span>
-            </div>
-            <div class="pp-card">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3.6H7.2a1.7 1.7 0 0 0-1.7 1.7v13.4a1.7 1.7 0 0 0 1.7 1.7h9.6a1.7 1.7 0 0 0 1.7-1.7V7.9z" /><path d="M14 3.6V8h4.5" /><path d="M9 13.5l1.9 1.9 3.4-3.6" /></svg>
-              <span class="l">청약통장 X<b>자격제한 X</b></span>
-            </div>
-            <div class="pp-card">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="5.4" width="16.8" height="15" rx="1.8" /><path d="M3.6 9.6h16.8M8.2 3.4v3.2M15.8 3.4v3.2" /><path d="M9 14.2l2 2 4-4.1" /></svg>
-              <span class="l">1년 후<b>전매 가능</b></span>
-            </div>
-          </div>
-
-          <p class="pp-meta"><span>GS건설·현대건설·코오롱글로벌</span><i></i><span>총 2,706세대</span><i></i><span>7호선 산곡역 5·6번 출구 앞</span></p>
-
-          <a class="pp-tel" href="tel:1800-8919">
-            <span class="sm">스마트폰에서 터치 시, 전화연결</span>
-            <span class="no">
-              <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#D8C4A4;stroke:none"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z" /></svg>
-              <b>1800-8919</b>
-            </span>
-          </a>
-        </div>
-      </section>
-
-      <!-- 슬라이드 2 : 방문예약 안내 -->
-      <section class="pop-slide" aria-label="방문예약 안내">
-        <div class="pp2">
-          <p class="k">VISIT RESERVATION</p>
-          <h3>방문예약 안내</h3>
-          <p class="d">선착순 동·호 지정 상담, 방문 고객 주차등록과 전문상담사 안내까지 한 번에 받아보세요.</p>
-
-          <ul class="pp-list">
-            <li><b>견본주택</b><span>인천광역시 부평구 산곡동 43-2<br />7호선 산곡역 6번 출구 인근</span></li>
-            <li><b>운영시간</b><span>매일 10:00 ~ 18:00<br />전화 상담 09:00 ~ 21:00</span></li>
-            <li><b>상담 안내</b><span>계약금 5% · 1차 1,000만 원<br />무상옵션 6종 · 1년 후 전매</span></li>
-          </ul>
-          <p class="pp-note">방문 전 예약하시면 대기 없이 상담받으실 수 있습니다.</p>
-
-          <a class="pp-tel" href="tel:1800-8919">
-            <span class="sm">스마트폰에서 터치 시, 전화연결</span>
-            <span class="no">
-              <svg viewBox="0 0 24 24" aria-hidden="true" style="fill:#D8C4A4;stroke:none"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.4 0 .8-.2 1l-2.3 2.2z" /></svg>
-              <b>1800-8919</b>
-            </span>
-          </a>
-        </div>
-      </section>
-    </div>
-
-    <div class="pop-bar">
-      <div class="pop-dots" aria-hidden="true"><i class="on"></i><i></i></div>
-      <button class="nav" type="button" id="popPrev" aria-label="이전 배너">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-      </button>
-      <span class="sep" aria-hidden="true"></span>
-      <button class="cls" type="button" id="popClose">
-        팝업닫기
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
-      </button>
-      <span class="sep" aria-hidden="true"></span>
-      <button class="nav" type="button" id="popNext" aria-label="다음 배너">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
-      </button>
-    </div>
-    <button class="pop-day" type="button" id="popDay">오늘 하루 보지 않기</button>
-  </div>
-</div>
-<p class="sr-only" id="popLive" aria-live="polite"></p>
 
 <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
 
@@ -1788,106 +1549,6 @@ body.locked{overflow:hidden}
     }, { threshold: [0, 0.3, 0.6] }).observe(visit);
   }
 
-  /* ------------------------------------------------------------------
-     진입 팝업 (k2l 스타일) — 좌우 넘김 · 팝업닫기 · 카드 터치 시 전화연결
-  ------------------------------------------------------------------ */
-  var pop = document.getElementById('pop');
-  if (pop) {
-    var popCard = pop.querySelector('.pop-card');
-    var popSlides = [].slice.call(pop.querySelectorAll('.pop-slide'));
-    var popDots = [].slice.call(pop.querySelectorAll('.pop-dots i'));
-    var popLive = document.getElementById('popLive');
-    var popIdx = 0, popReturn = null, popOpened = false;
-    var POP_SESSION = 'sgxi_popup_seen', POP_DAY = 'sgxi_popup_day';
-
-    function popDayNum(d) {
-      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
-    }
-    function popSeenToday() {
-      try {
-        if (sessionStorage.getItem(POP_SESSION) === '1') return true;
-        if (localStorage.getItem(POP_DAY) === popDayNum(new Date())) return true;
-      } catch (e) {}
-      return false;
-    }
-
-    function popShow(i, dir) {
-      var n = popSlides.length;
-      if (!n) return;
-      popIdx = ((i % n) + n) % n;
-      popSlides.forEach(function (s, k) {
-        var on = k === popIdx;
-        s.classList.toggle('on', on);
-        s.classList.remove('rev');
-        if (on && dir === -1) s.classList.add('rev');
-      });
-      popDots.forEach(function (d, k) { d.classList.toggle('on', k === popIdx); });
-      if (popLive) popLive.textContent = (popIdx + 1) + ' / ' + n + ' 배너';
-    }
-
-    function popOpen() {
-      if (popOpened) return;
-      popOpened = true;
-      popReturn = document.activeElement;
-      pop.classList.add('open');
-      pop.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('locked');
-      popShow(0, 1);
-      var c = document.getElementById('popClose');
-      if (c) { try { popCard.focus({ preventScroll: true }); } catch (e) {} }
-    }
-
-    function popClose(remember) {
-      popOpened = false;
-      pop.classList.remove('open');
-      pop.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('locked');
-      try {
-        sessionStorage.setItem(POP_SESSION, '1');
-        if (remember) localStorage.setItem(POP_DAY, popDayNum(new Date()));
-      } catch (e) {}
-      if (popReturn && popReturn.focus) { try { popReturn.focus({ preventScroll: true }); } catch (e2) {} }
-    }
-
-    var popPrev = document.getElementById('popPrev'),
-        popNext = document.getElementById('popNext'),
-        popCloseBtn = document.getElementById('popClose'),
-        popDayBtn = document.getElementById('popDay');
-
-    if (popPrev) popPrev.addEventListener('click', function (e) { e.stopPropagation(); popShow(popIdx - 1, -1); });
-    if (popNext) popNext.addEventListener('click', function (e) { e.stopPropagation(); popShow(popIdx + 1, 1); });
-    if (popCloseBtn) popCloseBtn.addEventListener('click', function (e) { e.stopPropagation(); popClose(false); });
-    if (popDayBtn) popDayBtn.addEventListener('click', function (e) { e.stopPropagation(); popClose(true); });
-    [].forEach.call(pop.querySelectorAll('[data-pop-close]'), function (el) {
-      el.addEventListener('click', function () { popClose(false); });
-    });
-
-    /* 배너(카드)를 누르면 바로 전화 연결 — 내부 링크·버튼은 그대로 동작 */
-    if (popCard) popCard.addEventListener('click', function (e) {
-      var a = e.target.closest ? e.target.closest('a') : null;
-      if (a) return;
-      if (e.target.closest && e.target.closest('button')) return;
-      window.location.href = 'tel:1800-8919';
-    });
-
-    document.addEventListener('keydown', function (e) {
-      if (!popOpened) return;
-      if (e.key === 'Escape') { popClose(false); return; }
-      if (e.key === 'ArrowLeft') { popShow(popIdx - 1, -1); return; }
-      if (e.key === 'ArrowRight') { popShow(popIdx + 1, 1); return; }
-      if (e.key === 'Tab' && popCard) {
-        var f = [].slice.call(popCard.querySelectorAll('a[href],button')).filter(function (el) { return el.offsetParent !== null; });
-        if (!f.length) return;
-        var first = f[0], last = f[f.length - 1];
-        if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      }
-    });
-
-    if (!popSeenToday()) {
-      window.setTimeout(function () { popOpen(); }, 420);
-    }
-  }
 })();
 </script>
 
@@ -1897,5 +1558,135 @@ var hpt_info={'_account':'UHPT-301854', '_server': 'a300'};
 </script>
 <script language="javascript" src="//cdn.smlog.co.kr/core/smart_renew.js" charset="utf-8"></script>
 <noscript><img src="//a300.smlog.co.kr/smart_bda?_account=301854" style="display:none;width:0;height:0;" border="0"/></noscript>
+<!-- ==========================================================================
+  산곡역 자이힐스테이트 & 하늘채 — 진입 팝업 (2종 세트) 마크업
+  · index.html 의 </body> 바로 앞에 붙인다.
+  · data-target : 관심문의 클릭 시 이동할 방문예약 섹션 선택자 (사이트별로 수정)
+  · data-focus  : 이동 후 포커스할 첫 입력칸 선택자 (사이트별로 수정)
+  · data-key    : '오늘 하루 보지 않기' 저장 키 (사이트별로 다르게 두면 사이트 간 간섭 없음)
+  ========================================================================== -->
+<div class="xi-pop" id="xiPop" hidden aria-hidden="true"
+     data-target="#visit" data-focus="#nm" data-key="sgxi_popup_hide_god_20261211">
+  <div class="xi-pop__bg" data-xi-close-all></div>
+
+  <div class="xi-pop__in">
+    <div class="xi-pop__stage" id="xiPopStage">
+
+      <!-- ================= 카드 1 : 계약고객 무상제공품목 ================= -->
+      <div class="xi-slot">
+        <button class="xi-x" type="button" data-xi-dismiss aria-label="무상제공품목 팝업 닫기">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 2.6l8.8 8.8M11.4 2.6l-8.8 8.8"/></svg>
+        </button>
+
+        <article class="xi-card" role="dialog" aria-modal="true" aria-labelledby="xiT1">
+          <div class="xi-card__frame">
+            <div class="xi-card__head"><span>산곡역자이힐스테이트&amp;하늘채</span></div>
+            <div class="xi-card__body">
+              <h2 class="xi-ttl" id="xiT1">
+                <span class="xi-ttl__1">계약고객 대상</span>
+                <span class="xi-ttl__2">추가 <em>무상</em>제공품목안내</span>
+              </h2>
+              <ul class="xi-list">
+                <li>- 3구 인덕션 <span>(LG전자)</span></li>
+                <li>- 천장형 시스템에어컨 <span>(LG전자)</span></li>
+                <li>- 붙박이장 <span>(59㎡ 이상)</span></li>
+                <li>- 비데일체형 양변기 <span>(해당 욕실)</span></li>
+                <li>- 현관중문 <span>(3연동 자동중문)</span></li>
+                <li>- 식기세척기 <span>(LG전자)</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="xi-card__bar">
+            <button class="xi-btn xi-btn--hide" type="button" data-xi-hide>오늘 하루 보지 않기</button>
+            <button class="xi-btn xi-btn--cta" type="button" data-xi-cta>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="15.6" rx="2.2"/><path d="M3.2 9.6h17.6M8.2 3.2v4M15.8 3.2v4"/><circle class="fill" cx="8.4" cy="13.6" r=".95"/><circle class="fill" cx="12" cy="13.6" r=".95"/><circle class="fill" cx="15.6" cy="13.6" r=".95"/><circle class="fill" cx="8.4" cy="17.2" r=".95"/><circle class="fill" cx="12" cy="17.2" r=".95"/><circle class="fill" cx="15.6" cy="17.2" r=".95"/></svg>
+              <span>관심문의</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- ================= 카드 2 : 아파트 선택의 기준 ================= -->
+      <div class="xi-slot">
+        <button class="xi-x" type="button" data-xi-dismiss aria-label="아파트 선택의 기준 팝업 닫기">
+          <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.6 2.6l8.8 8.8M11.4 2.6l-8.8 8.8"/></svg>
+        </button>
+
+        <article class="xi-card xi-card--std" role="dialog" aria-modal="true" aria-labelledby="xiT2">
+          <div class="xi-card__frame">
+            <div class="xi-card__head"><span>산곡역자이힐스테이트&amp;하늘채</span></div>
+            <div class="xi-card__body">
+              <h2 class="xi-ttl" id="xiT2"><span>아파트 선택의 기준</span></h2>
+              <ul class="xi-std">
+                <li>
+                  <span class="ic ic--blue" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                      <rect x="12.5" y="12" width="23" height="26" rx="5"/>
+                      <rect x="16.5" y="17" width="15" height="7" rx="1.8"/>
+                      <path d="M16.5 29h15"/>
+                      <circle class="dot" cx="18.6" cy="33.2" r="1.5"/>
+                      <circle class="dot" cx="29.4" cy="33.2" r="1.5"/>
+                      <path d="M18.5 12V7.5h11V12"/>
+                      <path d="M24 7.5V4.5"/>
+                      <path d="M17.6 38l-2.4 4.2M30.4 38l2.4 4.2"/>
+                    </svg>
+                  </span>
+                  <b>7호선 산곡역 <i>역세권</i></b>
+                </li>
+                <li>
+                  <span class="ic ic--navy" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                      <path d="M8.5 21.5L24 12.2l15.5 9.3"/>
+                      <path d="M12.8 21.8v16.7h22.4V21.8"/>
+                      <circle cx="24" cy="26.2" r="3.3"/>
+                      <path d="M24 12.2V5.8h7.2"/>
+                      <path d="M20.6 38.5v-5.1a3.4 3.4 0 0 1 6.8 0v5.1"/>
+                      <path d="M16.6 25.4h.01M31.4 25.4h.01M16.6 30.6h.01M31.4 30.6h.01"/>
+                    </svg>
+                  </span>
+                  <b>더블 <i>초품아</i> 안심 등굣길</b>
+                </li>
+                <li>
+                  <span class="ic ic--blue" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                      <rect x="8.5" y="23" width="8.5" height="16" rx="1.2"/>
+                      <rect x="19.5" y="13.5" width="9.5" height="25.5" rx="1.2"/>
+                      <rect x="31.5" y="19" width="8" height="20" rx="1.2"/>
+                      <path d="M11.5 27h2.5M11.5 31h2.5M11.5 35h2.5M22.5 17.5h3.5M22.5 22h3.5M22.5 26.5h3.5M22.5 31h3.5M34 23h3M34 27.5h3M34 32h3"/>
+                    </svg>
+                  </span>
+                  <b>총 2,706세대 <i>대단지</i></b>
+                </li>
+                <li>
+                  <span class="ic ic--navy" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                      <circle cx="24" cy="20" r="9.5"/>
+                      <path d="M24 13.6l1.9 3.9 4.3.6-3.1 3 .8 4.3-3.9-2.1-3.9 2.1.8-4.3-3.1-3 4.3-.6z"/>
+                      <path d="M18.6 27.4L15.5 40l5.2-2.9 3.3 4.6"/>
+                      <path d="M29.4 27.4L32.5 40l-5.2-2.9-3.3 4.6"/>
+                    </svg>
+                  </span>
+                  <b><i>브랜드</i> 프리미엄</b>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="xi-card__bar">
+            <button class="xi-btn xi-btn--hide" type="button" data-xi-hide>오늘 하루 보지 않기</button>
+            <button class="xi-btn xi-btn--cta" type="button" data-xi-cta>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="5.2" width="17.6" height="15.6" rx="2.2"/><path d="M3.2 9.6h17.6M8.2 3.2v4M15.8 3.2v4"/><circle class="fill" cx="8.4" cy="13.6" r=".95"/><circle class="fill" cx="12" cy="13.6" r=".95"/><circle class="fill" cx="15.6" cy="13.6" r=".95"/><circle class="fill" cx="8.4" cy="17.2" r=".95"/><circle class="fill" cx="12" cy="17.2" r=".95"/><circle class="fill" cx="15.6" cy="17.2" r=".95"/></svg>
+              <span>관심문의</span>
+            </button>
+          </div>
+        </article>
+      </div>
+
+    </div>
+
+    <div class="xi-pop__dots" id="xiPopDots" aria-label="팝업 페이지"></div>
+  </div>
+</div>
+
+<script src="assets/popup/popup.js?v=20261211" defer></script>
 </body>
 </html>
